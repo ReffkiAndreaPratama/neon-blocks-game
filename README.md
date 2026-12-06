@@ -1,83 +1,91 @@
 # Neon Blocks
 
-Puzzle blok buah bertema synthwave: susun potongan buah di grid 8x8, hancurkan baris/kolom penuh, dan kejar combo. Dibuat dengan Godot 4.7, target HTML5 supaya bisa langsung dimainkan di HP lewat browser.
+![Godot](https://img.shields.io/badge/Godot-4.7-478cbf?logo=godotengine&logoColor=white)
+![Platform](https://img.shields.io/badge/platform-Web%20%7C%20Android%20%7C%20Desktop-lightgrey)
+![License](https://img.shields.io/badge/license-MIT-green)
 
-![Judul](docs/screenshot-gameplay.png)
+A synthwave-themed fruit-block puzzle: arrange fruit pieces on an 8x8 grid, clear full rows and columns, and chase combos. Built with Godot 4.7 and targeting HTML5 so it can be played right away on a phone through the browser.
 
-## Fitur
+![Title](docs/screenshot-gameplay.png)
 
-- Geser & letakkan (drag) 3 potongan blok sekaligus, refill otomatis setelah semuanya dipakai.
-- **HOLD**: simpan/ tukar satu potongan untuk dipakai nanti (sekali per set tray).
-- **Blok bintang emas**: tiap 9 potongan, satu potongan spesial muncul - saat diletakkan, seluruh baris dan kolomnya meledak.
-- 24 bentuk blok (garis, kotak, L, T, S/Z, dan lainnya).
-- Baris/kolom penuh meledak dengan animasi dan bonus skor combo; **bonus BERSIH +1000** jika papan kosong setelah meledak.
-- Hint emas di sel terakhir baris/kolom yang hampir penuh.
-- **Layar judul**, skor terbaik, dan banner **NEW BEST!**.
-- **Mute** (ikon speaker, tersimpan) + **musik latar chiptune prosedural**.
-- Skor terbaik tersimpan (`user://neon_blocks.cfg`).
-- Efek juice: animasi meledak, bayangan blok, preview penempatan hijau/merah, partikel percikan, screen shake.
-- Latar wallpaper buah (CC0) yang di-tile dengan overlay neon.
-- SFX prosedural (tanpa file audio).
-- Layout vertikal 480x800, mendukung tap & drag di layar sentuh.
+## Features
 
-## Kontrol
+- Drag & drop three block pieces at a time; automatic refill once all are used.
+- **HOLD**: store or swap one piece for later (once per tray set).
+- **Golden star block**: every 9 pieces, a special piece appears - when placed, its entire row and column explode.
+- 24 block shapes (line, square, L, T, S/Z and more).
+- Full rows/columns explode with animation and a combo score bonus; **CLEAN bonus +1000** if the board is empty after the explosion.
+- Golden hint on the last cell of nearly full rows/columns.
+- **Title screen**, best score, and a **NEW BEST!** banner.
+- **Mute** (speaker icon, persisted) + **procedural chiptune background music**.
+- Best score saved (`user://neon_blocks.cfg`).
+- Juice effects: explosion animation, block shadows, green/red placement preview, spark particles, screen shake.
+- Fruit wallpaper background (CC0) tiled with a neon overlay.
+- Procedural SFX (no audio files).
+- Vertical 480x800 layout, supporting tap & drag on touch screens.
 
-| Aksi | Kontrol |
+## Controls
+
+| Action | Control |
 | --- | --- |
-| Ambil blok | Klik/tap dan tahan pada potongan |
-| Geser | Drag mouse / jari (blok terangkat di HP) |
-| Letakkan | Lepas di atas grid |
-| Kembalikan | Lepas di luar area papan |
-| Hold | Tombol HOLD (kiri bawah) atau tombol `H` |
-| Mute | Ikon speaker (kanan bawah) atau tombol `M` |
-| Restart | `R` (saat bermain / game over) |
-| Mulai / ulang | Tap layar atau `Space` |
+| Pick up a block | Click/tap and hold on a piece |
+| Move | Drag with the mouse / finger (the block is lifted on mobile) |
+| Place | Release over the grid |
+| Return | Release outside the board area |
+| Hold | HOLD button (bottom left) or the `H` key |
+| Mute | Speaker icon (bottom right) or the `M` key |
+| Restart | `R` (while playing / on game over) |
+| Start / restart | Tap the screen or `Space` |
 
-## Menjalankan
+## Running
 
-1. Buka Godot 4.7, pilih **Import**, lalu pilih `neon-blocks/project.godot`.
-2. Tekan **F5**.
+1. Open Godot 4.7, choose **Import**, then select `neon-blocks/project.godot`.
+2. Press **F5**.
 
-### Mode demo (opsional)
+### Demo mode (optional)
 
 ```powershell
-godot --path neon-blocks -- --demo   # bot menempatkan blok otomatis
+godot --path neon-blocks -- --demo   # the bot places blocks automatically
 ```
 
-## Struktur Proyek
+## Project structure
 
 ```
 neon-blocks/
 ├─ project.godot
 ├─ icon.svg
 ├─ scenes/main.tscn
-├─ assets/fruits/         # ikon buah + wallpaper CC0 (lihat Kredit)
+├─ assets/fruits/         # fruit icons + CC0 wallpaper (see Credits)
 └─ scripts/
-   ├─ main.gd              # papan, spawn, skor, input drag & drop, demo
-   ├─ piece.gd             # potongan buah yang bisa digeser
-   ├─ block_art.gd         # gambar tile + ikon buah
-   ├─ background.gd        # wallpaper buah yang di-tile
-   ├─ hud.gd               # skor, combo, game over
-   └─ sfx.gd               # SFX prosedural
+   ├─ main.gd              # board, spawning, score, drag & drop input, demo
+   ├─ piece.gd             # draggable fruit piece
+   ├─ block_art.gd         # tile + fruit icon drawing
+   ├─ background.gd        # tiled fruit wallpaper
+   ├─ hud.gd               # score, combo, game over
+   └─ sfx.gd               # procedural SFX
 ```
 
-## Kredit Aset
+## Asset credits
 
-- **Pixel fruit pack** - ikon buah, lisensi **CC0**, dari OpenGameArt. Di-crop & diperkecil ke 64x64.
-- **Assets Free: Backgrounds of Fruit & Sprites** - wallpaper buah, lisensi **CC0**, dari OpenGameArt.
-- Detail sumber ada di `assets/fruits/LICENSE.txt`.
-- Tile blok, grid, HUD, dan efek digambar lewat kode dengan palet neon.
-- SFX disintesis prosedural; font memakai bawaan Godot.
+- **Pixel fruit pack** - fruit icons, **CC0** license, from OpenGameArt. Cropped and downscaled to 64x64.
+- **Assets Free: Backgrounds of Fruit & Sprites** - fruit wallpaper, **CC0** license, from OpenGameArt.
+- Source details are in `assets/fruits/LICENSE.txt`.
+- Block tiles, grid, HUD and effects are drawn in code with a neon palette.
+- SFX are synthesized procedurally; fonts use Godot's built-in font.
 
-## Build Web (HTML5)
+## Web build (HTML5)
 
-Export template Godot 4.7.2 harus terpasang (`%APPDATA%\Godot\export_templates\4.7.2.stable\`). Lalu:
+The Godot 4.7.2 export template must be installed (`%APPDATA%\Godot\export_templates\4.7.2.stable\`). Then:
 
-1. Di editor: **Project > Export > Web**, export ke folder `build/web`.
-2. Zip **isi** folder `build/web`, upload ke itch.io sebagai *Kind of project: HTML* dengan embed `480 x 800`.
+1. In the editor: **Project > Export > Web**, export to the `build/web` folder.
+2. Zip the **contents** of `build/web`, upload to itch.io as *Kind of project: HTML* with the embed set to `480 x 800`.
 
-Atau lewat CLI:
+Or from the CLI:
 
 ```powershell
 godot --headless --path neon-blocks --export-release "Web" "build/web/index.html"
 ```
+
+## License
+
+MIT - see [LICENSE](LICENSE). Third-party assets keep their own licenses (see Credits).
