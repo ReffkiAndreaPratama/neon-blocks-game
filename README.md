@@ -7,10 +7,15 @@ Puzzle blok buah bertema synthwave: susun potongan buah di grid 8x8, hancurkan b
 ## Fitur
 
 - Geser & letakkan (drag) 3 potongan blok sekaligus, refill otomatis setelah semuanya dipakai.
+- **HOLD**: simpan/ tukar satu potongan untuk dipakai nanti (sekali per set tray).
+- **Blok bintang emas**: tiap 9 potongan, satu potongan spesial muncul - saat diletakkan, seluruh baris dan kolomnya meledak.
 - 24 bentuk blok (garis, kotak, L, T, S/Z, dan lainnya).
-- Baris/kolom penuh meledak dengan animasi dan bonus skor combo.
+- Baris/kolom penuh meledak dengan animasi dan bonus skor combo; **bonus BERSIH +1000** jika papan kosong setelah meledak.
+- Hint emas di sel terakhir baris/kolom yang hampir penuh.
+- **Layar judul**, skor terbaik, dan banner **NEW BEST!**.
+- **Mute** (ikon speaker, tersimpan) + **musik latar chiptune prosedural**.
 - Skor terbaik tersimpan (`user://neon_blocks.cfg`).
-- Efek juice: animasi meledak, bayangan blok, preview penempatan hijau/merah, partikel teks.
+- Efek juice: animasi meledak, bayangan blok, preview penempatan hijau/merah, partikel percikan, screen shake.
 - Latar wallpaper buah (CC0) yang di-tile dengan overlay neon.
 - SFX prosedural (tanpa file audio).
 - Layout vertikal 480x800, mendukung tap & drag di layar sentuh.
@@ -23,6 +28,10 @@ Puzzle blok buah bertema synthwave: susun potongan buah di grid 8x8, hancurkan b
 | Geser | Drag mouse / jari (blok terangkat di HP) |
 | Letakkan | Lepas di atas grid |
 | Kembalikan | Lepas di luar area papan |
+| Hold | Tombol HOLD (kiri bawah) atau tombol `H` |
+| Mute | Ikon speaker (kanan bawah) atau tombol `M` |
+| Restart | `R` (saat bermain / game over) |
+| Mulai / ulang | Tap layar atau `Space` |
 
 ## Menjalankan
 

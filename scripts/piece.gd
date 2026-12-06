@@ -10,6 +10,7 @@ var cell_size := 44.0
 var home_scale := 1.0
 var home := Vector2.ZERO
 var dragging := false
+var special := false
 
 
 func setup(cell_list: Array[Vector2i], ci: int, c: Color, fruit_tex: Texture2D, cs: float) -> void:
@@ -55,6 +56,16 @@ func snap_home() -> void:
 	dragging = false
 
 
+func _process(_delta: float) -> void:
+	if special:
+		queue_redraw()
+
+
 func _draw() -> void:
+	var t := Time.get_ticks_msec() / 1000.0
 	for c in cells:
-		BlockArt.draw_block(self, Rect2(Vector2(c) * cell_size, Vector2(cell_size, cell_size)), color, tex)
+		var r := Rect2(Vector2(c) * cell_size, Vector2(cell_size, cell_size))
+		if special:
+			BlockArt.draw_star(self, r, t)
+		else:
+			BlockArt.draw_block(self, r, color, tex)

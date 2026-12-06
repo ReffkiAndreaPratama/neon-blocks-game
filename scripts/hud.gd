@@ -1,13 +1,18 @@
 class_name BlocksHud
 extends CanvasLayer
-## UI Neon Blocks: skor, best, combo, dan layar game over.
+## UI Neon Blocks: skor, best, combo, layar judul, dan layar game over.
 
 var score_label: Label
 var best_label: Label
 var combo_label: Label
+var title_root: Control
+var title_best: Label
+var title_pulse: Label
+var title_tween: Tween
 var over_root: Control
 var over_score: Label
 var over_best: Label
+var new_best_label: Label
 var retry_label: Label
 var combo_tween: Tween
 var pulse_tween: Tween
@@ -47,7 +52,44 @@ func _build() -> void:
 	combo_label.modulate.a = 0.0
 	root.add_child(combo_label)
 
-	# ---------- layar game over ----------
+	_build_title(root)
+	_build_game_over(root)
+
+
+func _build_title(root: Control) -> void:
+	title_root = Control.new()
+	title_root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	title_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	title_root.visible = false
+	root.add_child(title_root)
+
+	var dim := ColorRect.new()
+	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	dim.color = Color(0.02, 0.0, 0.05, 0.55)
+	dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	title_root.add_child(dim)
+
+	var box := VBoxContainer.new()
+	box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	box.alignment = BoxContainer.ALIGNMENT_CENTER
+	box.add_theme_constant_override("separation", 6)
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	title_root.add_child(box)
+
+	box.add_child(_make_label("NEON", 64, Color("22e8ff"), 12))
+	box.add_child(_make_label("BLOCKS", 64, Color("ff2bd6"), 12))
+	box.add_child(_make_label("PUZZLE BUAH", 18, Color("eaffff"), 5))
+	box.add_child(_spacer(22))
+	title_best = _make_label("BEST 0", 22, Color("ffd166"), 6)
+	box.add_child(title_best)
+	box.add_child(_spacer(44))
+	title_pulse = _make_label("TAP UNTUK MAIN", 28, Color.WHITE, 8)
+	box.add_child(title_pulse)
+	box.add_child(_spacer(16))
+	box.add_child(_make_label("aset OpenGameArt (CC0)", 13, Color(0.75, 0.70, 0.90, 0.80), 3))
+
+
+func _build_game_over(root: Control) -> void:
 	over_root = Control.new()
 	over_root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	over_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -72,14 +114,21 @@ func _build() -> void:
 	box.add_child(over_score)
 	over_best = _make_label("BEST 0", 20, Color("c9b8ff"), 5)
 	box.add_child(over_best)
+	new_best_label = _make_label("NEW BEST!", 24, Color("ffd166"), 7)
+	new_best_label.visible = false
+	box.add_child(new_best_label)
 
-	var spacer := Control.new()
-	spacer.custom_minimum_size = Vector2(0.0, 30.0)
-	spacer.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	box.add_child(spacer)
+	box.add_child(_spacer(30))
 
 	retry_label = _make_label("TAP TO RETRY", 26, Color.WHITE, 8)
 	box.add_child(retry_label)
+
+
+func _spacer(h: float) -> Control:
+	var c := Control.new()
+	c.custom_minimum_size = Vector2(0.0, h)
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return c
 
 
 func _make_label(text: String, size: int, color: Color, outline := 8) -> Label:
@@ -107,6 +156,7 @@ func set_score(v: int) -> void:
 
 func set_best(v: int) -> void:
 	best_label.text = "BEST %d" % v
+	title_best.text = "BEST %d" % v
 
 
 func show_combo(text: String, big: bool) -> void:
@@ -124,10 +174,28 @@ func show_combo(text: String, big: bool) -> void:
 	combo_tween.tween_property(combo_label, "modulate:a", 0.0, 0.35)
 
 
-func show_game_over(final_score: int, best: int) -> void:
+func show_title(best: int) -> void:
+	title_best.text = "BEST %d" % best
+	title_root.visible = true
+	if title_tween != null and title_tween.is_valid():
+		title_tween.kill()
+	title_tween = create_tween().set_loops()
+	title_tween.tween_property(title_pulse, "modulate:a", 0.25, 0.6).set_trans(Tween.TRANS_SINE)
+	title_tween.tween_property(title_pulse, "modulate:a", 1.0, 0.6).set_trans(Tween.TRANS_SINE)
+
+
+func hide_title() -> void:
+	title_root.visible = false
+	if title_tween != null and title_tween.is_valid():
+		title_tween.kill()
+	title_pulse.modulate.a = 1.0
+
+
+func show_game_over(final_score: int, best: int, new_best := false) -> void:
 	over_root.visible = true
 	over_score.text = str(final_score)
 	over_best.text = "BEST %d" % best
+	new_best_label.visible = new_best
 	if pulse_tween != null and pulse_tween.is_valid():
 		pulse_tween.kill()
 	pulse_tween = create_tween().set_loops()
