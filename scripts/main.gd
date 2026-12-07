@@ -77,6 +77,7 @@ var spawn_count := 0
 var muted := false
 var particles: Array = []
 var shake := 0.0
+var flash: Array = []
 
 
 func _ready() -> void:
@@ -97,7 +98,6 @@ func _ready() -> void:
 
 	hud.set_best(best)
 	_reset_board()
-	_spawn_tray()
 	hud.set_score(0)
 	hud.show_title(best)
 	state = State.TITLE
@@ -122,6 +122,13 @@ func _process(delta: float) -> void:
 		else:
 			pt.vel += Vector2(0.0, 320.0) * delta
 			pt.pos += pt.vel * delta
+		i -= 1
+	i = flash.size() - 1
+	while i >= 0:
+		var fl: Dictionary = flash[i]
+		fl.t += delta
+		if fl.t >= 0.22:
+			flash.remove_at(i)
 		i -= 1
 	shake = maxf(0.0, shake - delta * 26.0)
 	if demo:
@@ -327,10 +334,12 @@ func _place(p, at: Vector2i) -> void:
 	var n_cells: int = p.cells.size()
 	if special:
 		board[at.y][at.x] = ci
+		flash.append({"cell": at, "color": ci, "t": 0.0})
 	else:
 		for c in p.cells:
 			var g: Vector2i = at + c
 			board[g.y][g.x] = ci
+			flash.append({"cell": g, "color": ci, "t": 0.0})
 	pieces.erase(p)
 	p.queue_free()
 	score += n_cells
@@ -468,6 +477,7 @@ func _release() -> void:
 	else:
 		p.z_index = 0
 		p.snap_home()
+		sfx.play("denied")
 
 
 func _piece_target() -> Vector2i:
@@ -569,16 +579,31 @@ func _draw() -> void:
 	draw_rect(panel, Color(0.02, 0.0, 0.08, 0.75))
 	var glow := 0.30 + 0.12 * sin(time * 2.0)
 	draw_rect(panel, Color(0.13, 0.9, 1.0, glow), false, 2.0)
+	if dragging_piece != null:
+		draw_rect(panel, Color(0.2, 1.0, 0.5, 0.40) if preview_valid else Color(1.0, 0.3, 0.4, 0.40), false, 3.0)
 
 	for y in ROWS:
 		for x in COLS:
 			var r := Rect2(BOARD_ORIGIN + Vector2(x, y) * CELL, Vector2(CELL, CELL))
 			var slot := r.grow(-3.0)
-			draw_rect(slot, Color(0.05, 0.03, 0.12, 0.85))
-			draw_rect(slot, Color(0.20, 0.15, 0.40, 0.35), false, 1.0)
+			draw_rect(slot, Color(0.09, 0.07, 0.20, 0.90))
+			draw_rect(slot, Color(0.35, 0.28, 0.65, 0.45), false, 1.0)
 			var v: int = board[y][x]
 			if v != -1:
 				BlockArt.draw_block(self, slot, COLORS[v], FRUITS[v])
+
+	# kilatan saat potongan ditempatkan
+	for e in flash:
+		var ft: float = e.t / 0.22
+		var fr := Rect2(BOARD_ORIGIN + Vector2(e.cell) * CELL, Vector2(CELL, CELL)).grow(-3.0)
+		var fcol: Color = COLORS[e.color]
+		draw_rect(fr, Color(1.0, 1.0, 1.0, (1.0 - ft) * 0.55))
+		draw_rect(fr, Color(fcol.r, fcol.g, fcol.b, 1.0 - ft), false, 3.0)
+
+	# hint awal
+	if state == State.PLAYING and score == 0 and _board_empty():
+		var hint_a := 0.45 + 0.25 * sin(time * 3.0)
+		draw_string(ThemeDB.fallback_font, BOARD_ORIGIN + Vector2(0.0, ROWS * CELL * 0.5 + 6.0), "GESER BUAH KE SINI", HORIZONTAL_ALIGNMENT_CENTER, COLS * CELL, 16, Color(0.85, 0.95, 1.0, hint_a))
 
 	# hint baris/kolom yang tinggal 1 sel
 	var pulse := 0.35 + 0.25 * sin(time * 4.0)

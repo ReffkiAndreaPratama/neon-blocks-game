@@ -30,6 +30,7 @@ func _ready() -> void:
 	_streams["start"] = _to_wav(_arp([523.25, 783.99], 0.06))
 	_streams["hold"] = _to_wav(_arp([440.0, 587.33], 0.05))
 	_streams["star"] = _to_wav(_arp([783.99, 987.77, 1318.5, 1567.98], 0.05))
+	_streams["denied"] = _to_wav(_tone(110.0, 0.10, "square", 0.14, 9.0))
 	_streams["best"] = _to_wav(_arp([523.25, 659.25, 783.99, 1046.5], 0.09))
 
 
